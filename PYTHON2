@@ -1,0 +1,21 @@
+import psutil
+def get_disk_space(path):
+ disk_usage=psutil.disk_usage(path)
+ return disk_usage.total,disk_usage.used,disk_usage.free
+total,used,free=get_disk_space('/')
+print(f"total:{total}bytes,used:{used}bytes,free:{free}bytes")
+import time 
+start=time.time()
+quene=[]
+quene.append('a')
+quene.append('b')
+quene.append('c')
+print("initial quene")
+print(quene)
+print("\n Element deleted from quene")
+print(quene.pop(0))
+print(quene.pop(0))
+print("\n the quene elements after removing is:")
+print(quene)
+end=time.time()
+print("the time taken to execute the program is :",end-start)
