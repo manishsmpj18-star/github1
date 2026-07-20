@@ -1,0 +1,19 @@
+import psutil
+def get_disk_space(path):
+ disk_usage=psutil.disk_usage(path)
+ return disk_usage.total,disk_usage.used,disk_usage.free
+total,used,free=get_disk_space('/')
+print(f"total:{total}bytes,used:{used}bytes,free:{free}bytes")
+import time
+start=time.time()
+def tower_of_hanoi(n,source,target,auxiliary):
+ if n==1:
+  print(f"move disk 1 from{source}to{target}")
+  return
+ tower_of_hanoi(n-1,source,auxiliary,target)
+ print(f"move disk {n} from {source} to {target}")
+ tower_of_hanoi(n-1,auxiliary,target,source)
+n=5 
+tower_of_hanoi(n,'a','c','b')
+end=time.time()
+print("the time taken to execute the program is:",end-start)
